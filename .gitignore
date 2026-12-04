@@ -1,0 +1,6 @@
+# Hasil generate (PRD & task) — milik lokal, jangan publish
+output/
+
+# Runtime
+node_modules/
+*.log

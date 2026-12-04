@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PRD Maker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236c7bff'/%3E%3Ctext x='16' y='21' font-family='Segoe UI,sans-serif' font-size='11' font-weight='800' fill='white' text-anchor='middle'%3EPRD%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">PRD</span>
+      <div>
+        <h1>PRD Maker</h1>
+        <p>prompt → PRD lengkap via OmniRoute</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <label class="field-label" for="model">Model <span id="modelSource"></span></label>
+      <div class="model-wrap">
+        <input id="model" autocomplete="off" spellcheck="false" />
+        <button type="button" id="modelToggle" aria-label="Buka daftar model" aria-expanded="false">▾</button>
+        <div id="modelMenu" class="model-menu" hidden></div>
+      </div>
+      <label class="field-label" for="maxTokens">Maks token</label>
+      <input id="maxTokens" type="number" min="256" max="65536" step="256" value="32768" class="num-input" />
+      <div class="seg" id="langSeg" role="group" aria-label="Bahasa">
+        <button type="button" data-lang="id" class="active">ID</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel input-panel">
+      <label class="field-label" for="idea">Ide produk</label>
+      <textarea id="idea" rows="10" placeholder="Contoh: Aplikasi catatan keuangan harian untuk freelance desainer, track invoice dan pajak"></textarea>
+
+      <div class="input-actions">
+        <button id="generate" class="btn primary">
+          <span class="btn-label">Buat PRD</span>
+        </button>
+        <button id="stop" class="btn danger" disabled>Stop</button>
+        <div class="status" id="status" aria-live="polite"></div>
+      </div>
+
+      <div class="meta-row" id="metaRow" hidden>
+        <span id="metaModel" class="chip"></span>
+        <span id="metaTokens" class="chip"></span>
+        <span id="metaElapsed" class="chip"></span>
+      </div>
+
+      <div class="input-actions">
+        <button id="save" class="btn" disabled>Simpan ke output/</button>
+        <button id="copy" class="btn" disabled>Salin markdown</button>
+      </div>
+
+      <div class="hint">
+        <span id="gatewayLabel"></span>
+      </div>
+    </section>
+
+    <section class="panel output-panel">
+      <div class="tabs" role="tablist">
+        <button id="tabPrd" class="tab active" role="tab" aria-selected="true">PRD</button>
+        <button id="tabThink" class="tab" role="tab" aria-selected="false">
+          Thinking <span id="thinkCount" class="badge" hidden></span>
+        </button>
+      </div>
+      <div class="out-wrap">
+        <div id="outPrd" class="out md" tabindex="0"><p class="empty">Hasil PRD akan muncul di sini…</p></div>
+        <div id="outThink" class="out think" hidden tabindex="0"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
